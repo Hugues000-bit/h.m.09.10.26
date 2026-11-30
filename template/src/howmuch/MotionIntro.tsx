@@ -137,7 +137,7 @@ export const Tag: React.FC<{ label: string; col: string; w?: number; rot?: numbe
   </div>
 );
 
-const Cup: React.FC<{ draw: number; size?: number }> = ({ draw, size = 260 }) => {
+export const Cup: React.FC<{ draw: number; size?: number }> = ({ draw, size = 260 }) => {
   const L = 900;
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" style={{ overflow: "visible" }}>

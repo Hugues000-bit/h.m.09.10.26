@@ -118,13 +118,13 @@ const camAt = (f: number, starts: number[], cams: Cam[], dur = 26): Cam => {
 };
 
 // ---------- shared frame: header, footer, progress, end card, fonts ----------
-const useFonts = () => {
+export const useFonts = () => {
   const [h] = useState(() => delayRender("fonts"));
   useEffect(() => {
     loadBrandFonts().then(() => continueRender(h)).catch(() => continueRender(h));
   }, [h]);
 };
-const Chrome: React.FC<{ f: number; total: number; inEnd: boolean; left: string; footer: string }> = ({ f, total, inEnd, left, footer }) => (
+export const Chrome: React.FC<{ f: number; total: number; inEnd: boolean; left: string; footer: string }> = ({ f, total, inEnd, left, footer }) => (
   <>
     <div style={{ position: "absolute", top: 170, left: 80, right: 80, display: "flex", justifyContent: "space-between", fontFamily: BRAND.mono, fontSize: 28, letterSpacing: 2, opacity: inEnd ? 0 : 1 }}>
       <span style={{ color: BRAND.green, fontWeight: 700 }}>{left}</span>
@@ -135,7 +135,7 @@ const Chrome: React.FC<{ f: number; total: number; inEnd: boolean; left: string;
     <AbsoluteFill style={{ backgroundColor: BRAND.bg, opacity: interpolate(f, [total - 9, total - 1], [0, 1], clamp), pointerEvents: "none" }} />
   </>
 );
-const EndCard: React.FC<{ f: number; endAt: number; line: string; sub: string; seed: string }> = ({ f, endAt, line, sub, seed }) => {
+export const EndCard: React.FC<{ f: number; endAt: number; line: string; sub: string; seed: string }> = ({ f, endAt, line, sub, seed }) => {
   const { fps } = useVideoConfig();
   const G = BRAND.green as string;
   const endRel = f - endAt;
@@ -160,7 +160,7 @@ const EndCard: React.FC<{ f: number; endAt: number; line: string; sub: string; s
 };
 
 // keeps the headline and the footer readable when the camera zooms in
-const Shade: React.FC = () => (
+export const Shade: React.FC = () => (
   <>
     <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 700, background: `linear-gradient(${BRAND.bg} 0%, ${a(BRAND.bg as string, 0.92)} 80%, ${a(BRAND.bg as string, 0)} 100%)` }} />
     <div style={{ position: "absolute", top: 1370, left: 0, right: 0, bottom: 0, background: `linear-gradient(${a(BRAND.bg as string, 0)} 0%, ${a(BRAND.bg as string, 0.92)} 30%, ${BRAND.bg} 100%)` }} />
@@ -184,7 +184,7 @@ const Headlines: React.FC<{ f: number; S: { start: number[]; endAt: number }; se
   );
 };
 
-const Chip: React.FC<{ text: string; col: string; top: number; op: number; size?: number; solid?: boolean }> = ({ text, col, top, op, size = 40, solid }) => (
+export const Chip: React.FC<{ text: string; col: string; top: number; op: number; size?: number; solid?: boolean }> = ({ text, col, top, op, size = 40, solid }) => (
   <div style={{ position: "absolute", top, left: 0, width: 1080, display: "flex", justifyContent: "center", opacity: op, transform: `translateY(${(1 - op) * 30}px)` }}>
     <span style={{ fontFamily: BRAND.heading, fontWeight: 700, fontSize: size, color: solid ? (BRAND.bg as string) : col, background: solid ? col : a(BRAND.bg as string, 0.85), border: `3px solid ${col}`,
       borderRadius: 999, padding: "10px 30px", whiteSpace: "nowrap", boxShadow: `0 0 26px ${g(col, 0.35)}` }}>{text}</span>

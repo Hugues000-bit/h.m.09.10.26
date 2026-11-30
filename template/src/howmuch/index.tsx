@@ -19,6 +19,7 @@ import { WhyMap, whySchedule } from "./WhyMap";
 import { MotionIntro, motionSchedule } from "./MotionIntro";
 import { MotionBusiness, businessSchedule } from "./MotionBusiness";
 import { InnenAussen, LeereKarte, innenSchedule, leereSchedule } from "./MapFilms";
+import { MelangeChallenge, MELANGE_FRAMES } from "./MelangeChallenge";
 import { MapDive, diveSchedule } from "./MapDive";
 import { MapFill, FILL_FRAMES } from "./MapFill";
 import { DinnerReceipts, DINNER_FRAMES } from "./DinnerReceipts";
@@ -198,6 +199,9 @@ const Root: React.FC = () => (
     {/* Map infographics, all in German (18 Nov 2026): the empty map, inner vs outer districts */}
     <Composition id="LeereKarte" component={reframe(LeereKarte)} durationInFrames={leereSchedule().total} fps={30} width={1080} height={1920} defaultProps={{ theme: "dark" as const }} />
     <Composition id="InnenAussen" component={reframe(InnenAussen)} durationInFrames={innenSchedule().total} fps={30} width={1080} height={1920} defaultProps={{ theme: "dark" as const }} />
+    {/* December challenge launch, German first, no voice (30 Nov 2026): 40 of 121 Melange/cappuccino prices up to date */}
+    <Composition id="MelangeChallenge" component={reframe(MelangeChallenge)} durationInFrames={MELANGE_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{ theme: "dark" as const, total: 121, fresh: 40, target: 60, date: "30.11.2026" }} />
   </>
 );
 registerRoot(Root);
