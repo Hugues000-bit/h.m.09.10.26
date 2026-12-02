@@ -49,6 +49,7 @@ const ClaimBarV = withVoice(ClaimCard, "claim-bar");
 const QuizCappuccinoV = withVoice(PriceQuiz, "quiz-cappuccino");
 const UnderDoenerV = withVoice(UnderX, "under-doener");
 const UnderEspressoV = withVoice(UnderX, "under-espresso");
+const UnderCappuccinoV = withVoice(UnderX, "under-cappuccino");
 const TierKruegerlV = withVoice(TierList, "tier-kruegerl");
 const CheapestSchnitzelV = withVoice(CheapestMap, "cheapest-schnitzel");
 const TierEspressoIntroV = withVoice(() => (
@@ -179,6 +180,15 @@ const Root: React.FC = () => (
         twist: ["Only *4* checked", "in the last 3 months.", "Still true?"], twistDe: "Nur 4 in den letzten 3 Monaten geprüft.",
         end: ["Which *9*?", "They're on the map."], endDe: "Welche 9? Steht auf der Karte.", ctaSub: "Price changed? Fix it · Preis geändert? Korrigier ihn",
         footer: "Espresso · latest price per place · 119 places · prices added Jul 2025–Nov 2026 · HOW MUCH?!" }} />
+    {/* Counter "cappuccino still under 4 €?" (2 Dec 2026), previous reading 11 Nov: 25/120 */}
+    <Composition id="UnderCappuccino" component={reframe(UnderCappuccinoV)} durationInFrames={UNDER_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{ theme: "dark" as const, label: "WIEN · CAPPUCCINO / MELANGE", hook: ["A cappuccino for", "under *4\u00a0€*.", "Does it still exist?"], hookDe: "Cappuccino unter 4 €. Gibt's den noch?", limit: 4,
+        prices: [2.3,2.8,3,3.4,3.5,3.5,3.5,3.5,3.6,3.6,3.6,3.7,3.8,3.8,3.8,3.8,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.95,4,4.1,4.1,4.1,4.1,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.3,4.3,4.3,4.3,4.3,4.3,4.3,4.3,4.3,4.3,4.3,4.3,4.4,4.4,4.4,4.4,4.4,4.4,4.4,4.4,4.4,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.6,4.7,4.8,4.8,4.8,4.8,4.8,4.8,4.9,4.9,4.9,4.9,4.9,5,5,5,5.1,5.1,5.1,5.1,5.2,5.2,5.2,5.5,5.5,5.6,5.7,5.8,5.9,5.9,6.5,6.5,6.5,6.9,6.9,6.9,6.9,6.9,7.5],
+        where: ["In 8 Bezirke:", "*1.* · *3.* · *6.* · *7.* · *8.* · *9.* · *15.* · *16.*"], resultDe: "26 von 121 Lokalen, in 8 Bezirken.",
+        twist: ["Only *7* checked", "in the last 3 months.", "Still true?"], twistDe: "Nur 7 in den letzten 3 Monaten geprüft.",
+        end: ["Which *26*?", "They're on the map."], endDe: "Welche 26? Steht auf der Karte.", ctaSub: "Melange-Challenge: check yours · Preis geändert? Korrigier ihn",
+        footer: "Cappuccino / Melange · latest price per place · 121 places · prices added Jun 2025–Nov 2026 · HOW MUCH?!",
+        before: { label: "11 Nov", under: 25, n: 120 } }} />
     {/* "What is HOW MUCH?!" explainer built on real crops of the app (11 Nov 2026) */}
     <Composition id="AppExplainer" component={reframe(AppExplainer)} durationInFrames={explainerSchedule().total} fps={30} width={1080} height={1920}
       defaultProps={{ theme: "dark" as const, prices: "1.600+", ctaSub: "No app to install · Kein Download nötig" }} />

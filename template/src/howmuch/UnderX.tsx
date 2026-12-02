@@ -139,8 +139,8 @@ export const UnderX: React.FC<UnderProps> = ({ theme = "dark", label, hook, hook
             <span style={{ fontFamily: BRAND.mono, fontWeight: 700, fontSize: 150, lineHeight: 1, color: BRAND.green, textShadow: `0 0 30px ${g(BRAND.green as string, 0.5)}`, fontVariantNumeric: "tabular-nums" }}>{nUnder}</span>
             <span style={{ fontFamily: BRAND.mono, fontWeight: 700, fontSize: 54, color: BRAND.muted }}>/{sorted.length}</span>
           </div>
-          <div style={{ fontFamily: BRAND.mono, fontWeight: 700, fontSize: 28, lineHeight: 1.5 }}>
-            <div style={{ color: BRAND.green }}>● under {euro(limit)} · unter {euro(limit)}</div>
+          <div style={{ fontFamily: BRAND.mono, fontWeight: 700, fontSize: 28, lineHeight: 1.5, whiteSpace: "nowrap" }}>
+            <div style={{ color: BRAND.green }}>● under · unter {euro(limit)}</div>
             <div style={{ color: BRAND.yellow, opacity: nExact ? 1 : 0.35 }}>● {nExact} × exactly {euro(limit)}</div>
             <div style={{ color: BRAND.pink, opacity: nOver ? 1 : 0.35 }}>● {nOver} × over · darüber</div>
             {before && f >= RESULT && (

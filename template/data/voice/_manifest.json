@@ -579,5 +579,27 @@
    "show": "howmuch.live",
    "frames": 37
   }
+ },
+ "under-cappuccino": {
+  "hook": {
+   "show": "A cappuccino for under four euros. Does it still exist?",
+   "frames": 100,
+   "at": 6
+  },
+  "result": {
+   "show": "Twenty six of a hundred and twenty one places. In eight districts.",
+   "frames": 110,
+   "at": 196
+  },
+  "twist": {
+   "show": "Only seven were checked in the last three months.",
+   "frames": 69,
+   "at": 318
+  },
+  "end": {
+   "show": "Which twenty six? They're on the map.",
+   "frames": 59,
+   "at": 404
+  }
  }
 }

@@ -55,7 +55,7 @@ const TEXT = (lang: Lang, item: string, lo: string, hi: string) =>
         tagline: "Echte Preise. Echte Leute.",
         taglineSub: "Von Wien, für Wien.",
         endSub: "Gratis · direkt im Browser",
-        footer: `Niedrigster und höchster ${item}-Preis auf howmuch.live · letzter Preis pro Lokal · Wien · Nov. 2026`,
+        footer: `Niedrigster und höchster ${item}-Preis auf howmuch.live · letzter Preis pro Lokal · Wien · Dez. 2026`,
       }
     : {
         k: [
@@ -76,7 +76,7 @@ const TEXT = (lang: Lang, item: string, lo: string, hi: string) =>
         tagline: "Real prices. Real people.",
         taglineSub: "Echte Preise. Echte Leute.",
         endSub: "Free · in your browser · Gratis im Browser",
-        footer: `Lowest and highest ${item} price found on howmuch.live · latest price per place · Vienna · Nov 2026`,
+        footer: `Lowest and highest ${item} price found on howmuch.live · latest price per place · Vienna · Dec 2026`,
       };
 
 // One word at a time, timed over the voice line; *word* = accent, ~word~ = pink, ^word^ = yellow. A span can cover several words (*one map*).

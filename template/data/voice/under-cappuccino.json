@@ -1,0 +1,27 @@
+{
+ "voice": "en-us-ryan-medium",
+ "speed": 1.0,
+ "frames": 480,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 6,
+   "say": "A cappuccino for under four euros. Does it still exist?"
+  },
+  {
+   "id": "result",
+   "at": 196,
+   "say": "Twenty six of a hundred and twenty one places. In eight districts."
+  },
+  {
+   "id": "twist",
+   "at": 318,
+   "say": "Only seven were checked in the last three months."
+  },
+  {
+   "id": "end",
+   "at": 404,
+   "say": "Which twenty six? They're on the map."
+  }
+ ]
+}
