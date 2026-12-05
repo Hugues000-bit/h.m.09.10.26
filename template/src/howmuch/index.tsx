@@ -24,6 +24,7 @@ import { WuerstelBoard, WUERSTEL_FRAMES } from "./WuerstelBoard";
 import { Facts5 } from "./Facts5";
 import { Lexikon } from "./Lexikon";
 import { ProLiter, LITER_FRAMES } from "./ProLiter";
+import { Labor90, LABOR90_FRAMES, LaborSeidl, LABORSEIDL_FRAMES } from "./PreisLabor";
 import { MapDive, diveSchedule } from "./MapDive";
 import { MapFill, FILL_FRAMES } from "./MapFill";
 import { DinnerReceipts, DINNER_FRAMES } from "./DinnerReceipts";
@@ -262,6 +263,15 @@ const Root: React.FC = () => (
         Tap water: Stadt Wien, ca. 0,3 Cent per litre without sewage fee. Espresso volume assumed ~30 ml. */}
     <Composition id="ProLiter" component={reframe(ProLiter)} durationInFrames={LITER_FRAMES} fps={30} width={1080} height={1920}
       defaultProps={{ theme: "light" as const, date: "5.12.2026", water: 0.003, canLo: 3.2, canHi: 7.0, canN: 31, canMl: 250, espLo: 1.8, espHi: 4.7, espN: 44, espMl: 30 }} />
+    {/* Preis-Labor, Versuch 02 "Die ,90-Stadt" (5 Dec 2026), dark. Cents of every latest price per place+product in Vienna. */}
+    <Composition id="Labor90" component={reframe(Labor90)} durationInFrames={LABOR90_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{ theme: "dark" as const, date: "5.12.2026", total: 1656, c99: 3, c95: 3,
+        labels: [",00", ",10", ",20", ",30", ",40", ",50", ",60", ",70", ",80", ",90", "Rest"],
+        counts: [159, 64, 152, 78, 88, 376, 103, 52, 159, 412, 13] }} />
+    {/* Preis-Labor, Versuch 03 "Der Seidl-Aufschlag" (5 Dec 2026), dark, Instagram/Facebook only (beer).
+        Places with Seidl (draft_small) and Krügerl (draft_large) prices entered the same day. */}
+    <Composition id="LaborSeidl" component={reframe(LaborSeidl)} durationInFrames={LABORSEIDL_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{ theme: "dark" as const, date: "5.12.2026", n: 106, pricier: 106, minPct: 3, maxPct: 54, over20: 101, exSeidl: 3.9, exKrug: 4.9, exN: 7 }} />
   </>
 );
 registerRoot(Root);

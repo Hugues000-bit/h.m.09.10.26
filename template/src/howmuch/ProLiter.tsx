@@ -219,8 +219,8 @@ export const ProLiter: React.FC<LiterProps> = ({ theme = "light", date, water, c
         </>
       )}
       <EndCard f={f} endAt={END_AT} line={`Wo gibt's den ${eu(espLo)}-€-Espresso?`} sub="Steht auf howmuch.live" seed="pl" />
-      <Chrome f={f} total={LITER_FRAMES} inEnd={inEnd} left="HOW MUCH?! · PRO LITER"
-        footer={`Höchster Preis × Liter. Energy Drink: Dose ${canMl} ml, ${canN} Lokale · Espresso: ~${espMl} ml angenommen, ${espN} Lokale · letzter Preis je Lokal, letzte 6 Monate · Leitungswasser: Stadt Wien, ohne Abwassergebühr · Stand ${date}`} />
+      <Chrome f={f} total={LITER_FRAMES} inEnd={inEnd} left="PREIS-LABOR · VERSUCH 01"
+        footer={`Methode: höchster Preis × Liter. Energy Drink: Dose ${canMl} ml, ${canN} Lokale · Espresso: ~${espMl} ml angenommen, ${espN} Lokale · letzter Preis je Lokal, letzte 6 Monate · Leitungswasser: Stadt Wien, ohne Abwassergebühr · Stand ${date}`} />
     </AbsoluteFill>
   );
 };
