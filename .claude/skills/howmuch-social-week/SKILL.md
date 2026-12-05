@@ -9,6 +9,8 @@ Objectif du compte @howmuch.live : faire venir des **contributeurs** (des gens q
 
 Réponds à Hugues en français, direct et honnête.
 
+**Règle de Hugues (5/12/2026) : rien ne part directement.** Tout post préparé entre dans Metricool en **brouillon** (`draft: true`), et la vidéo ou l'image lui est envoyée dans le chat avant. C'est Hugues qui le valide et le publie ou le programme. Ne jamais créer ni mettre à jour un post avec `draft: false`, même avec son accord sur l'idée, sauf s'il dit explicitement « programme-le ».
+
 ## Outils et accès
 
 - **Base de données** : connecteur Lovable, `query_database`, projet `17cb4adf-2999-46ad-a0b9-a9cf74e4894a` (tables `places`, `place_prices`). Lecture seule, jamais d'écriture.
