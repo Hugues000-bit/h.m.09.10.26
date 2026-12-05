@@ -22,6 +22,8 @@ import { InnenAussen, LeereKarte, innenSchedule, leereSchedule } from "./MapFilm
 import { MelangeChallenge, MELANGE_FRAMES } from "./MelangeChallenge";
 import { WuerstelBoard, WUERSTEL_FRAMES } from "./WuerstelBoard";
 import { Facts5 } from "./Facts5";
+import { Lexikon } from "./Lexikon";
+import { ProLiter, LITER_FRAMES } from "./ProLiter";
 import { MapDive, diveSchedule } from "./MapDive";
 import { MapFill, FILL_FRAMES } from "./MapFill";
 import { DinnerReceipts, DINNER_FRAMES } from "./DinnerReceipts";
@@ -234,6 +236,32 @@ const Root: React.FC = () => (
           { key: "croissant" as const, label: "CROISSANT", name: "Croissant", head: "Und dann:|das *Croissant*.", en: "Almost the same price everywhere: 2,50 € to 3,50 €.", lo: 2.5, hi: 3.5, n: 11, calm: true },
         ] }} />
     ))}
+    {/* Carousel "Wiener Bestell-Lexikon" (5 Dec 2026), light. IG set with beer words, TikTok set alcohol-free.
+        Prices: last 6 months, lowest/highest latest price per place. Stills: --props='{"slide":N}' */}
+    <Composition id="LexikonIg" component={Lexikon} durationInFrames={1} fps={30} width={1080} height={1350}
+      defaultProps={{ theme: "light" as const, slide: 0, fmt: "ig" as const, date: "5.12.2026", words: [
+        { icon: "mug" as const, art: "das", word: "Krügerl", de: "Ein halber Liter Bier vom Fass.", en: "Half a litre of draft beer.", say: "„A Krügerl, bitte.“", lo: 4.3, hi: 7.4, n: 42 },
+        { icon: "seidl" as const, art: "das", word: "Seidl", de: "0,3 l Bier vom Fass.", en: "0.3 l of draft beer.", say: "„A Seidl, bitte.“", lo: 3.9, hi: 5.9, n: 39 },
+        { icon: "pfiff" as const, art: "der", word: "Pfiff", de: "0,2 l Bier. Der Kleinste.", en: "0.2 l of beer. The smallest one.", say: "„An Pfiff, bitte.“" },
+        { icon: "spritzer" as const, art: "der", word: "G'spritzte", de: "Weißwein mit Soda, halb-halb.", en: "White wine with soda water, half and half.", say: "„An G'spritzten, bitte.“", lo: 2.7, hi: 6.4, n: 54 },
+        { icon: "espresso" as const, art: "der", word: "kleine Schwarze", de: "Ein einfacher Espresso.", en: "A single espresso.", say: "„An kleinen Schwarzen.“", lo: 1.8, hi: 4.7, n: 44 },
+        { icon: "verl" as const, art: "der", word: "Verlängerte", de: "Espresso, mit heißem Wasser verlängert.", en: "Espresso topped up with hot water.", say: "„An Verlängerten, bitte.“" },
+        { icon: "kaese" as const, art: "die", word: "Eitrige", de: "Käsekrainer. „Mit an Buckl“ = mit dem Brotende.", en: "Cheese sausage, with the end of the bread.", say: "„A Eitrige mit an Buckl.“", note: "Wörtlich „die Eitrige“. Wegen des Käses.", lo: 5.8, hi: 6.9, n: 5, where: "AM WÜRSTELSTAND", unit: "Stände" },
+      ] }} />
+    <Composition id="LexikonTt" component={Lexikon} durationInFrames={1} fps={30} width={1080} height={1920}
+      defaultProps={{ theme: "light" as const, slide: 0, fmt: "tt" as const, date: "5.12.2026", words: [
+        { icon: "espresso" as const, art: "der", word: "kleine Schwarze", de: "Ein einfacher Espresso.", en: "A single espresso.", say: "„An kleinen Schwarzen.“", lo: 1.8, hi: 4.7, n: 44 },
+        { icon: "brauner" as const, art: "der", word: "kleine Braune", de: "Espresso mit Obers dazu.", en: "Espresso with a little jug of cream.", say: "„An kleinen Braunen.“" },
+        { icon: "verl" as const, art: "der", word: "Verlängerte", de: "Espresso, mit heißem Wasser verlängert.", en: "Espresso topped up with hot water.", say: "„An Verlängerten, bitte.“" },
+        { icon: "einsp" as const, art: "der", word: "Einspänner", de: "Mokka im Glas mit Schlagobers.", en: "Strong coffee in a glass, topped with whipped cream.", say: "„An Einspänner, bitte.“" },
+        { icon: "haeferl" as const, art: "das", word: "Häferl", de: "Die große Tasse. Häferlkaffee: viel Milch.", en: "A mug. Häferlkaffee: coffee with lots of milk.", say: "„Im Häferl, bitte.“" },
+        { icon: "kaese" as const, art: "die", word: "Eitrige", de: "Käsekrainer. „Mit an Buckl“ = mit dem Brotende.", en: "Cheese sausage, with the end of the bread.", say: "„A Eitrige mit an Buckl.“", note: "Wörtlich „die Eitrige“. Wegen des Käses.", lo: 5.8, hi: 6.9, n: 5, where: "AM WÜRSTELSTAND", unit: "Stände" },
+        { icon: "heisse" as const, art: "die", word: "Heiße", de: "Burenwurst. Der Klassiker vom Stand.", en: "Burenwurst, the sausage-stand classic.", say: "„A Haaße mit Senf.“", note: "Auf Wienerisch: „a Haaße“." },
+      ] }} />
+    {/* "Was kostet ein Liter?" (5 Dec 2026), light, no voice. Highest/lowest latest price per place, last 6 months.
+        Tap water: Stadt Wien, ca. 0,3 Cent per litre without sewage fee. Espresso volume assumed ~30 ml. */}
+    <Composition id="ProLiter" component={reframe(ProLiter)} durationInFrames={LITER_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{ theme: "light" as const, date: "5.12.2026", water: 0.003, canLo: 3.2, canHi: 7.0, canN: 31, canMl: 250, espLo: 1.8, espHi: 4.7, espN: 44, espMl: 30 }} />
   </>
 );
 registerRoot(Root);
