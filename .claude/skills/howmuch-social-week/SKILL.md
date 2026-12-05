@@ -35,6 +35,9 @@ Réponds à Hugues en français, direct et honnête.
 - **3 Reels par semaine** : lundi 12 h 00, mercredi 12 h 30, vendredi 12 h 30.
 - **Pas de stories** (choix de Hugues, 22/10 : trop de travail à la main). Ne pas en programmer, ne pas en proposer.
 - **Thème** : séries de 4 Reels sombres puis 4 clairs (`theme: "light"` dans la copie, couleurs du mode jour de l'app). Garder le compte d'un mois sur l'autre en regardant les posts déjà programmés.
+  - **Contrôle obligatoire avant chaque vidéo** (oubli de mi-novembre à début décembre 2026, la grille est devenue toute noire) : regarder le thème des 4 derniers posts publiés **et** programmés sur chaque réseau (Instagram, TikTok, Facebook), et choisir le thème qui suit la série. Le dire à Hugues en une ligne quand on lui envoie la vidéo (« 2e clair sur 4 »). Un élément sombre qui remplit l'écran (carte, panneau) compte comme sombre pour la grille : en série claire, le garder petit ou clair.
+  - Point de départ : au 5/12/2026, les 4 posts suivants sont **clairs**.
+- **Rotation des sujets** (règle du 5/12/2026, après trois posts cappuccino d'affilée et des vues en baisse) : jamais le même produit à moins de 3 semaines sur un même réseau ; **pas de cappuccino ni de Melange avant janvier 2027** (sauf la mise à jour du défi si la barre bouge) ; alterner les formats (vidéo de données, puis carrousel ou autre format, jamais trois fois le même gabarit de suite).
 - **Langue** : anglais en grand, allemand en petit dessous (`hookDe`, `dataDe`, `pctDe`, `stampDe`, `ctaDe`). Les mots viennois (Krügerl, Bezirk, G'spritzter) ne se traduisent pas.
 - **Varier les produits** : pas deux Reels du même produit dans la même semaine si on peut l'éviter.
 - Formats disponibles dans le template :
