@@ -20,6 +20,8 @@ import { MotionIntro, motionSchedule } from "./MotionIntro";
 import { MotionBusiness, businessSchedule } from "./MotionBusiness";
 import { InnenAussen, LeereKarte, innenSchedule, leereSchedule } from "./MapFilms";
 import { MelangeChallenge, MELANGE_FRAMES } from "./MelangeChallenge";
+import { WuerstelBoard, WUERSTEL_FRAMES } from "./WuerstelBoard";
+import { Facts5 } from "./Facts5";
 import { MapDive, diveSchedule } from "./MapDive";
 import { MapFill, FILL_FRAMES } from "./MapFill";
 import { DinnerReceipts, DINNER_FRAMES } from "./DinnerReceipts";
@@ -212,6 +214,26 @@ const Root: React.FC = () => (
     {/* December challenge launch, German first, no voice (30 Nov 2026): 40 of 121 Melange/cappuccino prices up to date */}
     <Composition id="MelangeChallenge" component={reframe(MelangeChallenge)} durationInFrames={MELANGE_FRAMES} fps={30} width={1080} height={1920}
       defaultProps={{ theme: "dark" as const, total: 121, fresh: 40, target: 60, date: "30.11.2026" }} />
+    {/* Würstelstand board, light, German first, no voice (5 Dec 2026). Latest price per stand, prices of the last 6 months.
+        13 stands on the map (name contains Würstel/Wurst/Sausage/Hot Dog/Heisse, one duplicate removed), 7 in the 1st. */}
+    <Composition id="Wuerstelstand" component={reframe(WuerstelBoard)} durationInFrames={WUERSTEL_FRAMES} fps={30} width={1080} height={1920}
+      defaultProps={{ theme: "light" as const, stands: 13, first: 7, others: ["3.", "6.", "7.", "15.", "16.", "19."], empty: 16, date: "5.12.2026",
+        rows: [
+          { kind: "brat" as const, name: "Bratwurst", sub: "mit Brot", en: "with bread", lo: 5.5, hi: 6.9, n: 6 },
+          { kind: "kaese" as const, name: "Käsekrainer", sub: "mit Brot", en: "with bread", lo: 5.8, hi: 6.9, n: 5 },
+          { kind: "curry" as const, name: "Currywurst", sub: "ohne Pommes", en: "no fries", lo: 5.8, hi: 8.0, n: 7 },
+        ] }} />
+    {/* Carousel "5 Wiener Preise, die überraschen" (5 Dec 2026), light, alcohol-free. Stills: --props='{"slide":N}' with N = 0..6 */}
+    {(["ig", "tt"] as const).map((fmt) => (
+      <Composition key={fmt} id={fmt === "ig" ? "Facts5Ig" : "Facts5Tt"} component={Facts5} durationInFrames={1} fps={30} width={1080} height={fmt === "ig" ? 1350 : 1920}
+        defaultProps={{ theme: "light" as const, slide: 0, fmt, date: "5.12.2026", facts: [
+          { key: "can" as const, label: "ENERGY DRINK · DOSE 250 ML", name: "Energy Drink", head: "Gleiche Dose.|Über ~2×~ so teuer.", en: "Same 250 ml can: 3,20 € in one place, 7,00 € in another.", lo: 3.2, hi: 7.0, n: 42 },
+          { key: "schnitzel" as const, label: "SCHNITZEL MIT SALAT", name: "Schnitzel", head: "Ein Schnitzel.|Bis zu ~29 €~ Unterschied.", en: "Schnitzel with salad: from 10,90 € to 39,90 €.", lo: 10.9, hi: 39.9, n: 53 },
+          { key: "burger" as const, label: "BURGER", name: "Burger", head: "Ein Burger.|~11 €~ Unterschied.", en: "One burger: from 9,90 € to 20,90 €.", lo: 9.9, hi: 20.9, n: 37 },
+          { key: "matcha" as const, label: "MATCHA LATTE", name: "Matcha Latte", head: "Matcha Latte:|bis ~7,50 €~.", en: "The trendy one: from 4,70 € to 7,50 €.", lo: 4.7, hi: 7.5, n: 15 },
+          { key: "croissant" as const, label: "CROISSANT", name: "Croissant", head: "Und dann:|das *Croissant*.", en: "Almost the same price everywhere: 2,50 € to 3,50 €.", lo: 2.5, hi: 3.5, n: 11, calm: true },
+        ] }} />
+    ))}
   </>
 );
 registerRoot(Root);
